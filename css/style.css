@@ -496,6 +496,9 @@ section {
   grid-template-columns: 1fr 1fr;
   gap: 20px;
 }
+.tiles {
+  grid-auto-rows: 1fr;
+}
 .tiles:before {
   position: absolute;
   inset: 6% -2%;
@@ -511,11 +514,19 @@ section {
   position: relative;
   box-shadow: 0 12px 38px #1917390e;
 }
+.tiles article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px 12px;
+  align-content: start;
+}
 .tiles img {
   width: 42px;
   margin-bottom: 23px;
 }
 .tiles h3 {
+  grid-area: 1 / 1;
+  align-self: center;
   font-size: clamp(20px, 1.55vw, 28px);
 }
 .tiles p,
@@ -523,6 +534,10 @@ section {
 .track p {
   margin-top: 10px;
   font-size: 15px;
+}
+.tiles p {
+  grid-column: 1 / -1;
+  margin-top: 0;
 }
 .collage img {
   width: 100%;
@@ -2815,10 +2830,13 @@ html {
   display: inline-block;
 }
 .tiles .glyph {
-  margin-bottom: 18px;
+  grid-area: 1 / 2;
+  align-self: start;
+  justify-self: end;
+  margin: 0;
 }
 .tiles .glyph svg {
-  width: 45px;
+  width: clamp(32px, 2.8vw, 40px);
 }
 .badge div,
 .badge.m div,
@@ -6097,6 +6115,10 @@ main > :is(section, .ticker, .band):not(:first-child) {
 
 .hero .badge [data-art] > .art {
   width: 64%;
+}
+.hero .badge .meta-logo {
+  width: 75%;
+  height: auto;
 }
 .hero .productIcon {
   aspect-ratio: 150/112;
