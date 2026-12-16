@@ -72,14 +72,61 @@ const trigger = $(".menu"),
 drawer.id = "mobileMenu";
 drawer.setAttribute("aria-label", "Main menu");
 document.body.append(drawer);
+let menuClosing = null;
 function menu(open) {
-  if (open === drawer.open) return;
   if (open) {
-    drawer.showModal();
-    drawer.scrollTop = 0;
-  } else drawer.close();
-  document.documentElement.classList.toggle("menuActive", open);
-  trigger.setAttribute("aria-expanded", String(open));
+    menuClosing?.cancel();
+    if (!drawer.open) {
+      drawer.showModal();
+      drawer.scrollTop = 0;
+      // Commit the initial frame before starting the opening transition.
+      void drawer.offsetWidth;
+    }
+    drawer.classList.add("is-visible");
+    document.documentElement.classList.add("menuActive");
+    trigger.setAttribute("aria-expanded", "true");
+    return Promise.resolve(false);
+  }
+  if (menuClosing) return menuClosing.promise;
+  if (!drawer.open) return Promise.resolve(true);
+  const close = () => {
+    drawer.close();
+    document.documentElement.classList.remove("menuActive");
+    trigger.setAttribute("aria-expanded", "false");
+  };
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    drawer.classList.remove("is-visible");
+    close();
+    return Promise.resolve(true);
+  }
+  let resolve;
+  const promise = new Promise((done) => (resolve = done));
+  const cleanup = () => {
+    clearTimeout(timeout);
+    drawer.removeEventListener("transitionend", onEnd);
+    drawer.classList.remove("is-closing");
+    menuClosing = null;
+  };
+  const finish = () => {
+    cleanup();
+    close();
+    resolve(true);
+  };
+  const onEnd = (event) => {
+    if (event.target === drawer && event.propertyName === "opacity") finish();
+  };
+  const timeout = setTimeout(finish, 400);
+  menuClosing = {
+    promise,
+    cancel() {
+      cleanup();
+      resolve(false);
+    },
+  };
+  drawer.addEventListener("transitionend", onEnd);
+  drawer.classList.add("is-closing");
+  drawer.classList.remove("is-visible");
+  return promise;
 }
 trigger.onclick = () => menu(true);
 drawer.oncancel = (e) => {
@@ -241,19 +288,33 @@ all("a").forEach((a) => {
   if (service && a.getAttribute("href") === c.links.Pricing) a.href = "#pricing";
   if (home && a.getAttribute("href")?.startsWith("index.html#")) a.href = a.hash;
   a.addEventListener("click", (e) => {
-    menu(false);
     if (
       e.metaKey ||
       e.ctrlKey ||
       e.shiftKey ||
       e.altKey ||
       a.target ||
-      !motion ||
-      !a.pathname.endsWith(".html") ||
-      a.pathname === location.pathname ||
-      a.origin !== location.origin
-    )
+      a.hasAttribute("download")
+    ) {
+      menu(false);
       return;
+    }
+    const changePage =
+      motion &&
+      a.pathname.endsWith(".html") &&
+      a.pathname !== location.pathname &&
+      a.origin === location.origin;
+    if (drawer.open && drawer.contains(a)) {
+      e.preventDefault();
+      menu(false).then((closed) => {
+        if (!closed) return;
+        if (changePage) transitionTo(a);
+        else location.assign(a.href);
+      });
+      return;
+    }
+    menu(false);
+    if (!changePage) return;
     e.preventDefault();
     transitionTo(a);
   });
@@ -1514,6 +1575,35 @@ if (service) {
   box.onfocusout = (e) => {
     if (!box.contains(e.relatedTarget)) matches.hidden = true;
   };
+}
+if (motion && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  all("#platforms .channel").forEach((channel) => {
+    let frame = 0,
+      pointerX = 0,
+      pointerY = 0;
+    const direction = channel.matches(":last-child") ? -1 : 1;
+    const reset = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      channel.style.removeProperty("--channel-x");
+      channel.style.removeProperty("--channel-y");
+    };
+    channel.addEventListener("pointermove", (event) => {
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const bounds = channel.getBoundingClientRect();
+        const x = (pointerX - bounds.left) / bounds.width - 0.5;
+        const y = (pointerY - bounds.top) / bounds.height - 0.5;
+        channel.style.setProperty("--channel-x", (x * 8 * direction).toFixed(2) + "px");
+        channel.style.setProperty("--channel-y", (y * 8).toFixed(2) + "px");
+      });
+    });
+    channel.addEventListener("pointerleave", reset);
+    channel.addEventListener("pointercancel", reset);
+  });
 }
 if (home) {
   const petals = all(".petal");

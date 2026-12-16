@@ -18,6 +18,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 104px;
+  scrollbar-gutter: stable;
 }
 body {
   margin: 0;
@@ -4147,11 +4148,11 @@ details[open] summary:hover i {
   height: 5.7em;
   z-index: -1;
 }
-.channel:hover .bigLogo {
-  scale: 1.09;
-  rotate: -6deg;
+.channel:is(:hover, :focus-visible) .bigLogo {
+  scale: 1.04;
+  rotate: -2deg;
 }
-.channel:hover .branch {
+.channel:is(:hover, :focus-visible) .branch {
   color: var(--blue);
 }
 
@@ -4164,16 +4165,16 @@ details[open] summary:hover i {
   border-radius: 42px;
   color: white;
   text-align: center;
-  padding-block: clamp(36px, 4vw, 65px);
+  padding-block: clamp(28px, 3vw, 44px);
 }
 #benefits h2 {
   color: white;
   text-shadow: 2px 3px var(--blue);
-  margin-bottom: 18px;
+  margin-bottom: 12px;
 }
 .fan {
-  width: min(100%, 860px);
-  aspect-ratio: 2;
+  width: min(100%, 800px);
+  aspect-ratio: 2.15;
   margin: auto;
   position: relative;
   container-type: inline-size;
@@ -4200,7 +4201,7 @@ details[open] summary:hover i {
 .arc {
   width: 34%;
   left: 33%;
-  top: 28%;
+  top: 24%;
 }
 .petal {
   width: 18%;
@@ -4264,10 +4265,10 @@ details[open] summary:hover i {
   color: var(--lime);
 }
 #benefits p {
-  max-width: 600px;
-  margin: 18px auto 0;
+  max-width: 640px;
+  margin: 12px auto 0;
   color: #e3e7ff;
-  min-height: 3.3em;
+  min-height: 2lh;
 }
 #benefits p:hover .inkword {
   color: white;
@@ -4652,15 +4653,15 @@ form .btn:after {
   }
   .f1 {
     left: 16%;
-    top: 49%;
+    top: 47%;
   }
   .f2 {
     left: 39.5%;
-    top: 64%;
+    top: 60%;
   }
   .f3 {
     right: 16%;
-    top: 49%;
+    top: 47%;
   }
   .f4 {
     right: 0;
@@ -4774,8 +4775,8 @@ form .btn:after {
   --rim: 8px;
   display: flex;
   gap: 0.5em;
-  right: 5px;
-  bottom: 7px;
+  right: calc(var(--rim) + 4px);
+  bottom: calc(var(--rim) + 4px);
   min-height: 0;
   width: 48%;
   height: 24%;
@@ -4938,7 +4939,7 @@ label:has(select):before {
   display: none;
   stroke-width: 6;
 }
-.channel:hover .paths {
+.channel:is(:hover, :focus-visible) .paths {
   stroke: var(--blue);
 }
 .branch {
@@ -4962,8 +4963,52 @@ label:has(select):before {
   left: 31%;
   top: 87%;
 }
-.channel:hover .branch .art {
+.channel:is(:hover, :focus-visible) .branch .art {
   scale: 1.04;
+}
+.channel:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 8px;
+  border-radius: 20px;
+}
+.channel .art {
+  rotate: 0deg;
+}
+.channel .bigLogo .art {
+  scale: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .channel .bigLogo {
+    translate: var(--channel-x, 0px) var(--channel-y, 0px);
+  }
+  .channel .bigLogo .art,
+  .channel .branch .art {
+    animation: channelFloat 6s ease-in-out infinite;
+  }
+  .channel .branch .art {
+    --float-lift: -3px;
+    --float-tilt: 1deg;
+    animation-duration: 5.2s;
+    animation-delay: -1s;
+  }
+  .channel .b1 .art {
+    animation-delay: -2.7s;
+  }
+  .channel .b2 .art {
+    animation-delay: -4.1s;
+  }
+  .channel:last-child .bigLogo .art {
+    animation-delay: -3s;
+  }
+}
+@keyframes channelFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(var(--float-lift, -5px)) rotate(var(--float-tilt, 1.5deg));
+  }
 }
 #benefits {
   position: relative;
@@ -4971,8 +5016,9 @@ label:has(select):before {
   isolation: isolate;
 }
 #benefits .outlines svg {
-  width: 15%;
-  opacity: 0.48;
+  width: 13%;
+  max-width: 170px;
+  opacity: 0.36;
   stroke-width: 2;
 }
 #benefits .outlines svg:first-child {
@@ -5064,8 +5110,6 @@ label:has(select):before {
     font-size: clamp(12px, 3.55vw, 16px);
     --rim: 5px;
     gap: 4px;
-    bottom: 6px;
-    right: 4px;
   }
   .hero .end article > span,
   .hero.sub .end article > span:not(.word) {
@@ -5143,7 +5187,7 @@ label:has(select):before {
     top: 15px;
   }
   #benefits .fan {
-    aspect-ratio: 1.41;
+    aspect-ratio: 1.48;
   }
   #benefits .petal {
     gap: calc(1.6cqw + 9px);
@@ -5152,7 +5196,7 @@ label:has(select):before {
     gap: calc(2.6cqw + 10px);
   }
   #benefits p {
-    margin-top: 24px;
+    margin-top: 16px;
   }
   label:has(select):before {
     bottom: 12px;
@@ -5186,7 +5230,7 @@ label:has(select):before {
   scale: 1.04;
 }
 #benefits .hub {
-  padding: 3%;
+  padding: 2%;
 }
 #benefits .hub .art,
 .hero .end .orbit .art,
@@ -5368,6 +5412,8 @@ label:has(select):before {
   align-items: start;
 }
 .qTitle {
+  position: sticky;
+  top: 104px;
   padding-top: 16px;
 }
 .qTitle h2 {
@@ -5487,6 +5533,8 @@ label:has(select):before {
     display: block;
   }
   .qTitle {
+    position: static;
+    top: auto;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -5727,12 +5775,26 @@ html.menuActive body {
   padding: 0;
   overflow: auto;
   overscroll-behavior: contain;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition:
+    opacity 0.32s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.36s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 #mobileMenu::backdrop {
   background: white;
+  opacity: 0;
+  transition: opacity 0.32s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-#mobileMenu[open] {
-  animation: drawerIn 0.28s cubic-bezier(0.15, 0.7, 0.2, 1);
+#mobileMenu[open].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+#mobileMenu.is-visible::backdrop {
+  opacity: 1;
+}
+#mobileMenu.is-closing {
+  pointer-events: none;
 }
 .drawerBody {
   position: relative;
