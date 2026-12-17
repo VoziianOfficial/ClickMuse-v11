@@ -72,14 +72,25 @@ const trigger = $(".menu"),
 drawer.id = "mobileMenu";
 drawer.setAttribute("aria-label", "Main menu");
 document.body.append(drawer);
-let menuClosing = null;
+let menuClosing = null,
+  menuScroll = null;
+function restoreMenuScroll() {
+  if (!menuScroll) return;
+  const root = document.documentElement,
+    behavior = root.style.scrollBehavior;
+  root.style.scrollBehavior = "auto";
+  window.scrollTo(menuScroll.x, menuScroll.y);
+  root.style.scrollBehavior = behavior;
+}
 function menu(open) {
   if (open) {
     menuClosing?.cancel();
-    document.documentElement.classList.add("menuActive");
     if (!drawer.open) {
+      menuScroll = { x: window.scrollX, y: window.scrollY };
+      document.documentElement.classList.add("menuActive");
       drawer.showModal();
       drawer.scrollTop = 0;
+      restoreMenuScroll();
       // Commit the initial frame before starting the opening transition.
       void drawer.offsetWidth;
     }
@@ -93,6 +104,9 @@ function menu(open) {
     drawer.close();
     document.documentElement.classList.remove("menuActive");
     trigger.setAttribute("aria-expanded", "false");
+    trigger.focus({ preventScroll: true });
+    restoreMenuScroll();
+    menuScroll = null;
   };
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
     drawer.classList.remove("is-visible");
@@ -810,7 +824,14 @@ if ($(".portfolio")) {
   ];
   let current = 0;
   const reel = $(".circles"),
-    topics = $(".topics");
+    topics = $(".topics"),
+    portfolio = reel.closest(".portfolio"),
+    caption = $(".caption", portfolio),
+    reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  let autoplayTimer,
+    visible = false,
+    hovered = false,
+    pointerDown = false;
   const slides = entries.map(([id, , name], index) => {
     const button = document.createElement("button");
     button.setAttribute("aria-label", name);
@@ -870,11 +891,30 @@ if ($(".portfolio")) {
   const captions = entries.map(([, , title, desc]) => {
     const panel = document.createElement("div");
     panel.innerHTML = "<strong>" + title + "</strong><p>" + desc + "</p>";
-    $(".caption").append(panel);
+    caption.append(panel);
     return panel;
   });
-  function focusCase(i) {
+  function canAutoplay() {
+    return (
+      !reducedMotion.matches &&
+      visible &&
+      !hovered &&
+      !pointerDown &&
+      !document.hidden &&
+      !drawer.open &&
+      !portfolio.querySelector(":focus-visible")
+    );
+  }
+  function restartAutoplay() {
+    clearTimeout(autoplayTimer);
+    if (!canAutoplay()) return;
+    autoplayTimer = setTimeout(() => {
+      if (canAutoplay()) focusCase(current + 1, true);
+    }, 5000);
+  }
+  function focusCase(i, automatic = false) {
     current = (i + entries.length) % entries.length;
+    caption.setAttribute("aria-live", automatic ? "off" : "polite");
     if (near) warm();
     const [, cat] = entries[current];
     all("button", reel).forEach((el, j) => {
@@ -887,6 +927,7 @@ if ($(".portfolio")) {
     });
     all("button", topics).forEach((b) => b.setAttribute("aria-pressed", b.textContent === cat));
     captions.forEach((panel, j) => panel.setAttribute("aria-hidden", j !== current));
+    restartAutoplay();
   }
   all("button", reel).forEach((el, i) => (el.onclick = () => focusCase(i)));
   all("button", topics).forEach(
@@ -904,14 +945,22 @@ if ($(".portfolio")) {
     startY,
     moved = false;
   reel.onpointerdown = (e) => {
+    pointerDown = true;
+    restartAutoplay();
     start = e.clientX;
     startY = e.clientY;
     moved = false;
     e.target.setPointerCapture(e.pointerId);
   };
   reel.onpointerup = (e) => {
+    pointerDown = false;
     moved = Math.abs(e.clientX - start) > Math.max(25, Math.abs(e.clientY - startY));
     if (moved) focusCase(current + (e.clientX < start ? 1 : -1));
+    else restartAutoplay();
+  };
+  reel.onpointercancel = () => {
+    pointerDown = moved = false;
+    restartAutoplay();
   };
   reel.addEventListener(
     "click",
@@ -921,6 +970,28 @@ if ($(".portfolio")) {
     true,
   );
   reel.ondragstart = () => false;
+  portfolio.addEventListener("pointerenter", (event) => {
+    if (event.pointerType !== "mouse") return;
+    hovered = true;
+    restartAutoplay();
+  });
+  portfolio.addEventListener("pointerleave", (event) => {
+    if (event.pointerType !== "mouse") return;
+    hovered = false;
+    restartAutoplay();
+  });
+  portfolio.addEventListener("focusin", restartAutoplay);
+  portfolio.addEventListener("focusout", () => requestAnimationFrame(restartAutoplay));
+  document.addEventListener("visibilitychange", restartAutoplay);
+  reducedMotion.addEventListener("change", restartAutoplay);
+  drawer.addEventListener("close", restartAutoplay);
+  new IntersectionObserver(
+    ([entry]) => {
+      visible = entry.isIntersecting && entry.intersectionRatio >= 0.3;
+      restartAutoplay();
+    },
+    { threshold: 0.3 },
+  ).observe(reel);
   focusCase(0);
 }
 if (home) {

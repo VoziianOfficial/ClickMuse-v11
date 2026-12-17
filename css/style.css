@@ -3129,23 +3129,35 @@ html {
 #reviews:after {
   display: none;
 }
-.kite,
-.lens {
+#reviews .review-art {
   position: absolute;
-  width: 7%;
-  animation: float 3s ease-in-out infinite;
+  width: clamp(34px, 6.2%, 86px);
+  animation: float 4.8s ease-in-out infinite;
+  pointer-events: none;
   z-index: 2;
 }
-.kite {
+#reviews .kite {
   left: 6%;
-  bottom: 21%;
+  bottom: 18%;
   rotate: -10deg;
 }
-.lens {
-  top: 19%;
-  right: 7%;
+#reviews .lens {
+  top: 20%;
+  right: 6%;
   animation-delay: -1s;
   rotate: 18deg;
+}
+#reviews .review-chat {
+  top: 20%;
+  left: 6%;
+  rotate: -9deg;
+  animation-delay: -2.2s;
+}
+#reviews .review-growth {
+  right: 6%;
+  bottom: 18%;
+  rotate: 8deg;
+  animation-delay: -3.4s;
 }
 #reviews .art {
   width: 100%;
@@ -3693,18 +3705,6 @@ details[open] summary:hover i {
   }
   #reviews .viewport {
     width: 96%;
-  }
-  .lens,
-  .kite {
-    width: 9%;
-  }
-  .lens {
-    top: 10%;
-    right: 5%;
-  }
-  .kite {
-    bottom: 11%;
-    left: 8%;
   }
   .mailart .art {
     width: 35px;
@@ -5392,16 +5392,19 @@ label:has(select):before {
   }
 }
 #reviews {
-  padding-block: clamp(54px, 5vw, 82px);
+  padding-block: clamp(42px, 3.8vw, 60px);
+}
+#reviews .viewport {
+  padding-block: 8px;
 }
 #reviews .controls {
-  margin-top: 17px;
+  margin-top: 12px;
 }
 #reviews h2 {
-  margin-bottom: 15px;
+  margin-bottom: 12px;
 }
 #reviews blockquote {
-  margin-bottom: 17px;
+  margin-bottom: 12px;
 }
 #questions {
   display: grid;
@@ -5575,13 +5578,25 @@ label:has(select):before {
     padding-block: 39px;
   }
   #reviews h2 {
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
   #reviews blockquote {
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
   #reviews .controls {
-    margin-top: 14px;
+    margin-top: 12px;
+  }
+  #reviews :is(.review-chat, .lens) {
+    top: 17%;
+  }
+  #reviews :is(.kite, .review-growth) {
+    bottom: 14%;
+  }
+  #reviews :is(.review-chat, .kite) {
+    left: 8%;
+  }
+  #reviews :is(.lens, .review-growth) {
+    right: 8%;
   }
   .qMotion span {
     display: none;
