@@ -213,6 +213,20 @@ all("main a[href]").forEach((a) => {
   else if (routes[url]) a.href = routes[url];
 });
 all("[data-art]").forEach((n) => (n.innerHTML = art(+n.dataset.art)));
+all(".cube").forEach((cube) => {
+  const face = $(".face", cube),
+    side = $(".side", cube),
+    rotation = document.createElement("div"),
+    back = face.cloneNode(true),
+    left = side.cloneNode(true);
+  rotation.className = "cube-rotation";
+  back.classList.add("cube-back");
+  left.classList.add("cube-left");
+  back.setAttribute("aria-hidden", "true");
+  left.setAttribute("aria-hidden", "true");
+  rotation.append(face, side, back, left);
+  cube.append(rotation);
+});
 const group = document.createElement("div");
 group.className = "group";
 const serviceLink = all("nav a").find((a) => a.textContent === "Services") || all("nav a")[1];

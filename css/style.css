@@ -3390,6 +3390,7 @@ details[open] summary:hover i {
   width: 100%;
 }
 .cube {
+  --cube-depth: 19.25cqw;
   position: absolute;
   left: 26%;
   top: 15%;
@@ -3401,6 +3402,25 @@ details[open] summary:hover i {
 }
 .scene:hover .cube {
   transform: rotateX(-4deg) rotateY(-40deg);
+}
+.cube-rotation {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform-origin: 50% 50% calc(var(--cube-depth) * -0.5);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cube-rotation {
+    animation: cubeTurn 28s linear infinite;
+  }
+}
+@keyframes cubeTurn {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(360deg);
+  }
 }
 .face,
 .side,
@@ -3420,6 +3440,7 @@ details[open] summary:hover i {
   padding: 2cqw;
   font-size: 2cqw;
   justify-content: space-between;
+  backface-visibility: hidden;
 }
 .face b,
 .chip {
@@ -3445,6 +3466,13 @@ details[open] summary:hover i {
 }
 .side strong {
   font-size: 3cqw;
+}
+.face.cube-back {
+  transform: translateZ(calc(var(--cube-depth) * -1)) rotateY(180deg);
+}
+.side.cube-left {
+  left: 0;
+  transform: translateZ(calc(var(--cube-depth) * -1)) rotateY(-90deg);
 }
 .metrics {
   display: flex;
@@ -3760,6 +3788,7 @@ details[open] summary:hover i {
     aspect-ratio: 1.48;
   }
   .cube {
+    --cube-depth: 22.55cqw;
     top: 24%;
     height: 53%;
     width: 41%;
