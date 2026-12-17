@@ -76,6 +76,7 @@ let menuClosing = null;
 function menu(open) {
   if (open) {
     menuClosing?.cancel();
+    document.documentElement.classList.add("menuActive");
     if (!drawer.open) {
       drawer.showModal();
       drawer.scrollTop = 0;
@@ -83,7 +84,6 @@ function menu(open) {
       void drawer.offsetWidth;
     }
     drawer.classList.add("is-visible");
-    document.documentElement.classList.add("menuActive");
     trigger.setAttribute("aria-expanded", "true");
     return Promise.resolve(false);
   }
@@ -113,7 +113,7 @@ function menu(open) {
     resolve(true);
   };
   const onEnd = (event) => {
-    if (event.target === drawer && event.propertyName === "opacity") finish();
+    if (event.target === drawer && !event.pseudoElement && event.propertyName === "opacity") finish();
   };
   const timeout = setTimeout(finish, 400);
   menuClosing = {
@@ -174,7 +174,6 @@ drawer.innerHTML = `<div class="drawerBody">
 <div class="drawerBottom"><a class="mail"></a>${dots}</div>
 <div class="menuSearch" aria-hidden="true"><img class="art" src="icons/menu-search.webp" alt="">${art(3)}</div>
 <div class="menuAds" aria-hidden="true"><img class="art" src="icons/menu-ads.webp" alt=""><i></i><i></i></div></div>`;
-all(".drawerLinks a").forEach((el, i) => el.style.setProperty("--n", i));
 $(".dismiss").onclick = () => menu(false);
 $(".drawerTop [data-name]").textContent = c.name;
 $(".drawerBottom .mail").textContent = c.email;
@@ -1574,6 +1573,79 @@ if (service) {
   });
   box.onfocusout = (e) => {
     if (!box.contains(e.relatedTarget)) matches.hidden = true;
+  };
+}
+const accordions = all(".faq details").map((details) => {
+  const summary = $("summary", details),
+    content = document.createElement("div");
+  content.className = "accordion-content";
+  [...details.childNodes].filter((node) => node !== summary).forEach((node) => content.append(node));
+  details.append(content);
+  const accordion = {
+    details,
+    content,
+    group: details.getAttribute("name"),
+    expanded: details.open,
+    animation: null,
+    fade: null,
+  };
+  // Close grouped siblings ourselves so their content can finish animating.
+  details.removeAttribute("name");
+  details.addEventListener("toggle", () => {
+    if (!accordion.animation) accordion.expanded = details.open;
+  });
+  summary.addEventListener("click", (event) => {
+    event.preventDefault();
+    const expanded = !accordion.expanded;
+    if (expanded && accordion.group) {
+      accordions
+        .filter((other) => other !== accordion && other.group === accordion.group && other.expanded)
+        .forEach((other) => animateAccordion(other, false));
+    }
+    animateAccordion(accordion, expanded);
+  });
+  return accordion;
+});
+function animateAccordion(accordion, expanded) {
+  const { details, content } = accordion;
+  const startHeight = details.offsetHeight;
+  const contentStyle = getComputedStyle(content);
+  const startOpacity = details.open ? contentStyle.opacity : "0";
+  const startTransform = details.open ? contentStyle.transform : "translateY(-4px)";
+  accordion.animation?.cancel();
+  accordion.fade?.cancel();
+  accordion.expanded = expanded;
+  details.open = true;
+  details.classList.toggle("is-closing", !expanded);
+  content.hidden = !expanded;
+  const endHeight = details.offsetHeight;
+  content.hidden = false;
+  const finish = () => {
+    details.open = accordion.expanded;
+    accordion.animation?.cancel();
+    accordion.fade?.cancel();
+    accordion.animation = accordion.fade = null;
+    details.classList.remove("is-animating", "is-closing");
+  };
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    finish();
+    return;
+  }
+  details.classList.add("is-animating");
+  const animation = details.animate(
+    [{ height: startHeight + "px" }, { height: endHeight + "px" }],
+    { duration: 360, easing: "cubic-bezier(0.2, 0.7, 0.2, 1)", fill: "both" },
+  );
+  accordion.animation = animation;
+  accordion.fade = content.animate(
+    [
+      { opacity: startOpacity, transform: startTransform },
+      { opacity: expanded ? 1 : 0, transform: expanded ? "translateY(0)" : "translateY(-4px)" },
+    ],
+    { duration: expanded ? 300 : 220, easing: "ease-out", fill: "both" },
+  );
+  animation.onfinish = () => {
+    if (accordion.animation === animation) finish();
   };
 }
 if (motion && matchMedia("(hover: hover) and (pointer: fine)").matches) {
