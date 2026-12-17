@@ -1450,21 +1450,73 @@ figcaption {
     height: 38px;
     width: 38px;
   }
-  .tiles {
-    gap: 12px;
+  #about .tiles {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+    gap: 14px;
   }
-  .tiles article {
-    padding: 16px;
+  #about .tiles:before {
+    display: none;
   }
-  .tiles h3 {
-    font-size: 18px;
+  #about .tiles article {
+    --tile-surface: #fff;
+    --tile-accent: #e9edff;
+    grid-template-columns: 56px minmax(0, 1fr);
+    grid-template-areas:
+      "icon title"
+      "icon copy";
+    gap: 6px 16px;
+    align-content: center;
+    min-width: 0;
+    min-height: 124px;
+    padding: 18px;
+    border: 1.5px solid var(--ink);
+    border-radius: 22px;
+    background: var(--tile-surface);
+    box-shadow: 0 4px 0 #dce1f6;
   }
-  .tiles p {
-    font-size: 14px;
+  #about .tiles article:first-child {
+    --tile-surface: #f0f2ff;
+    --tile-accent: #fff;
   }
-  .tiles img {
-    width: 34px;
-    margin-bottom: 14px;
+  #about .tiles article:nth-child(2) {
+    --tile-accent: #fff1cd;
+  }
+  #about .tiles article:last-child {
+    --tile-surface: #f4f6cf;
+    --tile-accent: #fff;
+  }
+  #about .tiles .glyph {
+    grid-area: icon;
+    display: grid;
+    place-items: center;
+    align-self: center;
+    justify-self: start;
+    width: 56px;
+    height: 56px;
+    border: 1px solid #1314250d;
+    border-radius: 18px;
+    background: var(--tile-accent);
+  }
+  #about .tiles .glyph svg {
+    width: 52px;
+  }
+  #about .tiles h3 {
+    grid-area: title;
+    align-self: end;
+    min-width: 0;
+    font-size: clamp(19px, 5vw, 22px);
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+    text-wrap: pretty;
+  }
+  #about .tiles p {
+    grid-area: copy;
+    min-width: 0;
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: #565766;
   }
   .collage {
     margin-block: 16px;
@@ -1551,14 +1603,19 @@ figcaption {
   .stats span {
     font-size: 12px;
   }
-  .tiles article {
-    padding: 12px;
+  #about .tiles article {
+    grid-template-columns: 48px minmax(0, 1fr);
+    column-gap: 12px;
+    min-height: 120px;
+    padding: 16px;
   }
-  .tiles h3 {
-    font-size: 16px;
+  #about .tiles .glyph {
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
   }
-  .tiles p {
-    font-size: 13px;
+  #about .tiles .glyph svg {
+    width: 46px;
   }
   .brand {
     font-size: 18px;
