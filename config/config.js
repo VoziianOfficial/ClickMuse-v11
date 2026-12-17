@@ -50,7 +50,9 @@ window.agency = {
       "General inquiry"
     ],
     "button": "Send Request",
-    "success": "Thank you! We have successfully received your request. Our team will review your information and get back to you shortly.",
+    "sending": "Sending…",
+    "validation": "Please enter your name and project details.",
+    "success": "Thank you! Your request has been sent. Our team will review your information and get back to you shortly.",
     "placeholder": "Your goals, budget and timing",
     "error": "We couldn’t confirm delivery. Please try again or email us directly."
   },

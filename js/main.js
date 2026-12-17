@@ -1,6 +1,30 @@
 const c = window.agency,
   $ = (s, p = document) => p.querySelector(s),
   all = (s, p = document) => [...p.querySelectorAll(s)];
+const escapeHTML = (value) =>
+  String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
+const configuredLink = (entries, label, file, index) =>
+  entries[label] ??
+  Object.entries(entries).find(([, url]) => url.split(/[?#]/)[0] === file)?.[1] ??
+  Object.values(entries)[index] ??
+  file;
+const navigation = Object.fromEntries(
+  ["About", "Services", "Team", "Reviews", "Pricing", "Contact"].map((label, index) => [
+    label.toLowerCase(),
+    c.links[label] ??
+      Object.values(c.links).find((url) => url.endsWith("#" + label.toLowerCase())) ??
+      Object.values(c.links)[index] ??
+      "index.html#" + label.toLowerCase(),
+  ]),
+);
+const serviceIds = ["google", "meta", "creative"];
+const serviceNames = ["Google Ads", "Meta Ads", "Creative Studio"];
+const serviceRoutes = Object.fromEntries(
+  serviceIds.map((id, i) => [id, configuredLink(c.services, serviceNames[i], id + ".html", i)]),
+);
+const serviceLabels = serviceNames.map((label, i) =>
+  Object.entries(c.services).find(([name, url]) => name === label || url === serviceRoutes[serviceIds[i]])?.[0] ?? label,
+);
 const service = $("main").dataset.service;
 const home = !!$("#about"),
   motion = !matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -10,17 +34,17 @@ const page =
     .pop()
     .replace(/\.html$/, "") || "index";
 const pageTitle = c.pageTitles[page] || document.title;
-document.title = c.tabTitle.replaceAll("{page}", pageTitle).replaceAll("{name}", c.name);
+document.title = c.tabTitle.replace(/\{page\}|\{name\}/g, (token) => token === "{page}" ? pageTitle : c.name);
 $("link[rel=icon]").href = c.favicon;
 const brand =
-  '<a class="brand" href="index.html"><img alt="" src="' + c.logo + '"><span data-name></span></a>';
+  '<a class="brand" href="index.html"><img alt="" src="' + escapeHTML(c.logo) + '"><span data-name></span></a>';
 const links = (obj) =>
   Object.entries(obj)
-    .map(([label, url]) => `<a href="${url}">${label}</a>`)
+    .map(([label, url]) => `<a href="${escapeHTML(url)}">${escapeHTML(label)}</a>`)
     .join("");
 const dots = '<div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>';
 $("header").innerHTML =
-  `<div class="bar">${brand}<nav id="nav">${links(c.links)}${dots}</nav><a class="btn" href="${c.links.Contact}">Let’s Talk</a><button class="menu" aria-label="Menu" aria-controls="mobileMenu" aria-haspopup="dialog" aria-expanded="false"></button></div>`;
+  `<div class="bar">${brand}<nav id="nav">${links(c.links)}${dots}</nav><a class="btn" href="${escapeHTML(navigation.contact)}">Let’s Talk</a><button class="menu" aria-label="Menu" aria-controls="mobileMenu" aria-haspopup="dialog" aria-expanded="false"></button></div>`;
 $("footer").innerHTML =
   `<div class="foot"><div>${brand}<p></p><a class="mail"></a><p></p></div><div>${links(c.links)}</div><div>${links(c.legal)}</div></div><div class="fine"><span>© ${new Date().getFullYear()} <span data-company></span></span><p></p></div>`;
 $(".foot p").textContent = c.footer;
@@ -28,12 +52,12 @@ $(".foot p:last-child").textContent = c.address;
 $(".fine p").textContent = c.disclaimer;
 all("[data-name]").forEach((n) => (n.textContent = c.name));
 all(".mail").forEach((n) => {
-  n.href = "mailto:" + c.email;
-  n.textContent = c.email;
+  n.href = "mailto:" + c.email.trim();
+  n.textContent = c.email.trim();
 });
 document.body.insertAdjacentHTML(
   "beforeend",
-  `<aside hidden><span>We use <a href="${c.legal["Cookie Policy"]}">local storage</a>.</span><button>OK</button></aside><div class="loader">${dots}</div>`,
+  `<aside hidden><span>We use <a href="${escapeHTML(configuredLink(c.legal, "Cookie Policy", "cookies.html", 2))}">local storage</a>.</span><button>OK</button></aside><div class="loader">${dots}</div>`,
 );
 const notice = $("aside"),
   key = "studio-policy-v1";
@@ -183,33 +207,42 @@ drawer.innerHTML = `<div class="drawerBody">
 <div class="drawerTop">${brand}<button type="button" class="dismiss" aria-label="Close menu" autofocus></button></div>
 <div class="drawerContent">
 <div class="drawerLinks">${links(c.links)}</div>
-<div class="drawerServices">${serviceLinks.map(([label, url], i) => '<a href="' + url + '">' + art([0, 1, 5][i]) + label + "</a>").join("")}</div></div>
+<div class="drawerServices">${serviceLinks.map(([label, url], i) => '<a href="' + escapeHTML(url) + '">' + art([0, 1, 5][i] ?? 5) + escapeHTML(label) + "</a>").join("")}</div></div>
 <div class="drawerBottom"><a class="mail"></a>${dots}</div>
 <div class="menuSearch" aria-hidden="true"><img class="art" src="icons/menu-search.webp" alt="">${art(3)}</div>
 <div class="menuAds" aria-hidden="true"><img class="art" src="icons/menu-ads.webp" alt=""><i></i><i></i></div></div>`;
 $(".dismiss").onclick = () => menu(false);
 $(".drawerTop [data-name]").textContent = c.name;
-$(".drawerBottom .mail").textContent = c.email;
-$(".drawerBottom .mail").href = "mailto:" + c.email;
-$("[data-company]").textContent = c.company.replaceAll("{name}", c.name);
+$(".drawerBottom .mail").textContent = c.email.trim();
+$(".drawerBottom .mail").href = "mailto:" + c.email.trim();
+$("[data-company]").textContent = c.company.replaceAll("{name}", () => c.name);
 const routes = {
-  "google.html": serviceLinks[0][1],
-  "meta.html": serviceLinks[1][1],
-  "creative.html": serviceLinks[2][1],
-  "privacy.html": c.legal["Privacy Policy"],
-  "terms.html": c.legal["Terms of Use"],
-  "cookies.html": c.legal["Cookie Policy"],
+  "google.html": serviceRoutes.google,
+  "meta.html": serviceRoutes.meta,
+  "creative.html": serviceRoutes.creative,
+  "privacy.html": configuredLink(c.legal, "Privacy Policy", "privacy.html", 0),
+  "terms.html": configuredLink(c.legal, "Terms of Use", "terms.html", 1),
+  "cookies.html": configuredLink(c.legal, "Cookie Policy", "cookies.html", 2),
 };
 function route(url) {
-  const [file, hash] = url.split("#");
-  return (routes[file] || file) + (hash ? "#" + hash : "");
+  const [, file, query, hash] = url.match(/^([^?#]*)(\?[^#]*)?(#.*)?$/);
+  const section = hash?.slice(1);
+  const navTarget = (!file || file === "index.html") && !(service && !file && section === "pricing")
+    ? navigation[section]
+    : null;
+  const target = navTarget || routes[file];
+  if (!target) return url;
+  const result = new URL(target, location.href);
+  if (query)
+    for (const [key, value] of new URLSearchParams(query)) result.searchParams.set(key, value);
+  if (hash && !navTarget) result.hash = hash;
+  return result.href;
 }
 all("main a[href]").forEach((a) => {
-  const url = a.getAttribute("href");
-  if (url === "#contact") a.href = c.links.Contact;
-  else if (url === "#services") a.href = c.links.Services;
-  else if (url === "#team") a.href = c.links.Team;
-  else if (routes[url]) a.href = routes[url];
+  const original = a.getAttribute("href");
+  const serviceIndex = serviceIds.findIndex((id) => original.split(/[?#]/)[0] === id + ".html");
+  if (serviceIndex >= 0 && a.matches(".service")) $("h3", a).textContent = serviceLabels[serviceIndex];
+  a.href = route(original);
 });
 all("[data-art]").forEach((n) => (n.innerHTML = art(+n.dataset.art)));
 all(".cube").forEach((cube) => {
@@ -228,16 +261,16 @@ all(".cube").forEach((cube) => {
 });
 const group = document.createElement("div");
 group.className = "group";
-const serviceLink = all("nav a").find((a) => a.textContent === "Services") || all("nav a")[1];
-serviceLink.before(group);
-group.append(serviceLink);
+const serviceLink = all("nav a").find((a) => a.getAttribute("href") === navigation.services);
+serviceLink?.before(group);
+if (serviceLink) group.append(serviceLink);
 group.insertAdjacentHTML(
   "beforeend",
-  `<div class="dropdown">${serviceLinks.map(([label, url], i) => '<a href="' + url + '">' + art([0, 1, 5][i]) + label + "</a>").join("")}</div>`,
+  `<div class="dropdown">${serviceLinks.map(([label, url], i) => '<a href="' + escapeHTML(url) + '">' + art([0, 1, 5][i] ?? 5) + escapeHTML(label) + "</a>").join("")}</div>`,
 );
 function dropdown(show) {
   group.classList.toggle("expanded", show);
-  serviceLink.setAttribute("aria-expanded", show);
+  serviceLink?.setAttribute("aria-expanded", show);
 }
 group.onmouseenter = () => {
   if (!compact.matches) dropdown(true);
@@ -245,8 +278,8 @@ group.onmouseenter = () => {
 group.onmouseleave = () => {
   if (!compact.matches) dropdown(false);
 };
-serviceLink.setAttribute("aria-expanded", "false");
-serviceLink.onfocus = () => {
+serviceLink?.setAttribute("aria-expanded", "false");
+if (serviceLink) serviceLink.onfocus = () => {
   if (!compact.matches) dropdown(true);
 };
 group.onfocusout = (e) => {
@@ -311,8 +344,8 @@ function transitionTo(a) {
   setTimeout(() => location.assign(a.href), 320);
 }
 all("a").forEach((a) => {
-  if (service && a.getAttribute("href") === c.links.Pricing) a.href = "#pricing";
-  if (home && a.getAttribute("href")?.startsWith("index.html#")) a.href = a.hash;
+  if (home && a.origin === location.origin && a.pathname === new URL("index.html", location.href).pathname && !a.search && a.hash)
+    a.href = a.hash;
   a.addEventListener("click", (e) => {
     if (
       e.metaKey ||
@@ -348,16 +381,14 @@ all("a").forEach((a) => {
 addEventListener("pageshow", () => $(".loader").classList.remove("on"));
 if (home) {
   const ticker = [
-    "Google Ads",
-    "Meta Ads",
-    "Creative Studio",
+    ...serviceLabels,
     "Google Shopping",
     "Instagram Reels",
     "YouTube Ads",
   ];
   $(".ticker div").innerHTML = (
     "<span>" +
-    ticker.map((t, i) => "<b>" + art([0, 1, 5, 6, 7, 2][i]) + t + "</b>").join("") +
+    ticker.map((t, i) => "<b>" + art([0, 1, 5, 6, 7, 2][i]) + escapeHTML(t) + "</b>").join("") +
     "</span>"
   ).repeat(3);
   const form = $("form"),
@@ -395,18 +426,21 @@ if (home) {
   form.onsubmit = async (e) => {
     e.preventDefault();
     if (send.disabled) return;
+    if (!form.reportValidity()) return;
     if (!form.elements.name.value.trim() || !form.elements.message.value.trim()) {
-      status.textContent = "Please enter your name and project details.";
+      status.textContent = c.form.validation;
       return;
     }
     send.disabled = true;
-    send.textContent = "Sending…";
+    send.textContent = c.form.sending;
     status.textContent = "";
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 45000);
     try {
-      const r = await fetch(c.form.endpoint, {
+      const r = await fetch(form.action, {
         method: "POST",
         body: new FormData(form),
-        signal: AbortSignal.timeout(20000),
+        signal: controller.signal,
       });
       if (!r.ok || (await r.json()).ok !== true) throw Error();
       form.reset();
@@ -414,6 +448,7 @@ if (home) {
     } catch {
       status.textContent = c.form.error;
     } finally {
+      clearTimeout(timeout);
       send.disabled = false;
       send.textContent = c.form.button;
     }
@@ -428,8 +463,8 @@ if (home || service) {
       ),
     );
   all("[data-price]").forEach(
-    (el, i) =>
-      (el.textContent = "$" + (service ? c.servicePrices[service] : c.prices)[i].toLocaleString("en-US")),
+    (el) =>
+      (el.textContent = "$" + Number((service ? c.servicePrices[service] : c.prices)[Number(el.dataset.price)]).toLocaleString("en-US")),
   );
   const example = {
     google: [
@@ -1559,10 +1594,20 @@ if (service) {
       shots.map((row) => row.slice(1).join(" ")).join(" "),
     ]);
   for (const entry of directory) {
+    const file = entry[1].split(/[?#]/)[0];
+    const idOfPage = file.replace(/\.html$/, "");
+    const configuredTitle = c.pageTitles[idOfPage];
+    const originalTitle = { index: "Home", google: "Google Ads", meta: "Meta Ads", creative: "Creative Studio", privacy: "Privacy Policy", terms: "Terms of Use", cookies: "Cookie Policy" }[idOfPage];
+    if (configuredTitle && !entry[1].includes("#")) entry[0] = configuredTitle;
+    else if (configuredTitle && originalTitle && entry[0].startsWith(originalTitle))
+      entry[0] = configuredTitle + entry[0].slice(originalTitle.length);
     const id = entry[1].split("#")[1];
     if (id) entry[2] += " " + (aliases[id] || "");
     if (entry[1] === "index.html#about") entry[0] = "Inside " + c.name;
-    if (entry[1] === "index.html#contact") entry[0] = c.collaboration.title;
+    if (entry[1] === "index.html#contact") {
+      entry[0] = c.collaboration.title;
+      entry[2] = c.collaboration.text + " " + c.email + " " + c.form.topics.join(" ") + " " + aliases.contact;
+    }
   }
   for (const n of all("#platforms")) {
     const title = $("h1,h2", n).innerText.trim().replace(/\s+/g, " ");
