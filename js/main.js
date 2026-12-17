@@ -57,7 +57,7 @@ all(".mail").forEach((n) => {
 });
 document.body.insertAdjacentHTML(
   "beforeend",
-  `<aside hidden><span>We use <a href="${escapeHTML(configuredLink(c.legal, "Cookie Policy", "cookies.html", 2))}">local storage</a>.</span><button>OK</button></aside><div class="loader">${dots}</div>`,
+  `<aside hidden><span>Browser storage. <a href="${escapeHTML(configuredLink(c.legal, "Cookie Policy", "cookies.html", 2))}">Cookie Policy</a>.</span><button>OK</button></aside><div class="loader">${dots}</div>`,
 );
 const notice = $("aside"),
   key = "studio-policy-v1";
@@ -1319,37 +1319,37 @@ if (service) {
     [
       "Agency FAQ",
       "index.html#questions",
-      "questions answers Should we start with Google or Meta? Google Search works well when people already look for your product by name. If they need to see it in action first, we usually test a short video on Meta. What does the monthly fee cover? Your plan covers the work listed on its card. You set a separate media budget and pay Google or Meta directly. Can we keep our current ad accounts? Yes. You keep ownership and invite our team through your account settings. We review past campaigns before making changes. How do we know the ads are working? We agree on one outcome, such as a paid order or a booked appointment. Each review connects spend to that outcome and explains what we will test next. What should I include in my brief? Share your website, the product or service you want to promote, your market and a rough monthly budget. An example of a good customer helps too.",
+      "Common Questions Should we start with Google or Meta? Google Search works well when people already look for your product by name. If they need to see it in action first, we usually test a short video on Meta. What does the monthly fee cover? Your plan covers the work listed on its card. You set a separate media budget and pay Google or Meta directly. Applicable taxes, additional costs, the billing schedule and cancellation or refund conditions must be confirmed in writing before work begins. Selecting a plan does not authorise a charge. Can we keep our current ad accounts? Yes. You keep ownership and invite our team through your account settings. We review past campaigns before making changes. How do we know the ads are working? We agree on one outcome, such as a paid order or a booked appointment. Each review connects spend to that outcome and explains what we will test next. This is a measurement objective, not a guarantee of sales or profit. Reporting depends on attribution and available data; results vary with the budget, market and offer. What should I include in my brief? Share your website, the product or service you want to promote, your market and a rough monthly budget. An example of a good customer helps too; describe the audience without sharing identifiable customer records, passwords or sensitive information. An inquiry creates no obligation to purchase.",
     ],
     [
       "Google Ads FAQ",
       "google.html#questions",
-      "questions answers Which keywords will you target? We start with terms that describe what you sell. For a coffee shop, “ceramic pour-over set” signals a different need from “how to brew coffee”. We separate the two before setting bids. Can you use our existing Shopping feed? Yes. We check product titles, prices, stock and landing pages in Merchant Center, then flag errors that could keep items out of ads. How do you cut wasted clicks? We review the searches behind paid clicks, exclude irrelevant terms and compare spending by product and location against actual orders. How do you measure return on ad spend? We divide attributed revenue by media spend. In the example above, $12,960 in sales divided by $3,600 in spend gives a 3.6× return before costs. Will my ads appear on YouTube? Only if video fits the plan we agree on. For a Search campaign, we focus the budget on relevant queries. The Full Funnel plan also includes YouTube.",
+      "Common Questions Which keywords will you target? We start with terms that describe what you sell. For a coffee shop, “ceramic pour-over set” signals a different need from “how to brew coffee”. We separate the two before setting bids. Can you use our existing Shopping feed? Yes. We check product titles, prices, stock and landing pages in Merchant Center, then flag errors that could keep items out of ads. How do you cut wasted clicks? We review the searches behind paid clicks, exclude irrelevant terms and compare spending by product and location against actual orders. How do you measure return on ad spend? We divide attributed revenue by media spend. In the example above, $12,960 in sales divided by $3,600 in spend gives a 3.6× return before costs. This is an illustrative calculation, not a profit figure or a guaranteed result. Agency fees, taxes, product costs and returns are not deducted, and attribution windows can affect reported revenue. Will my ads appear on YouTube? Only if video fits the plan we agree on. For a Search campaign, we focus the budget on relevant queries. The Full Funnel plan also includes YouTube. All placements remain subject to platform review, auction conditions and availability; no approval or position is guaranteed.",
     ],
     [
       "Google Ads · Searches That Drive Sales",
       "google.html#results",
-      "In this example, 162 orders at $80 each bring in $12,960 from the same search budget. results Orders +80% ROAS 3.6× Order cost −44% Spend $3,600",
+      "Searches That Drive Sales Google Ads Spend $3,600 Orders 162 Cost / order $22.22 Shopping Revenue $12,960 Orders +80% ROAS 3.6× Order cost −44% Spend $3,600 In this example, 162 orders at $80 each bring in $12,960 from the same search budget. These illustrative figures are not a forecast or a promise of typical performance. ROAS excludes agency fees, taxes, product costs and returns; it is not profit. Actual results depend on the budget, auction, offer and measurement quality. Ad approval and placement are not guaranteed.",
     ],
     [
       "Meta Ads FAQ",
       "meta.html#questions",
-      "questions answers Can you run ads on Instagram alone? Yes. We can focus on Reels, Stories or the feed and compare results across the placements you choose. Do I need to supply video footage? Existing clips are a useful start. If you have only photos, we can test still ads and give you a short shot list for your next recording. How do you compare audiences? We keep the offer and creative the same while testing two audience groups. This makes it easier to see which group books or buys at a lower cost. How do you track trial bookings? We follow each lead through to a confirmed booking in your scheduling system. In the example, 90 of 200 leads booked a trial, giving a 45% booking rate. When should we refresh an ad? If people see the same ad more often while bookings slow down, we test a new opening or offer against the current version.",
+      "Common Questions Can you run ads on Instagram alone? Yes. We can focus on Reels, Stories or the feed and compare results across the placements you choose. Availability and ad approval are determined by Meta; neither approval nor a specific number of views or bookings is guaranteed. Do I need to supply video footage? Existing clips are a useful start. If you have only photos, we can test still ads and give you a short shot list for your next recording. How do you compare audiences? We keep the offer and creative the same while testing two audience groups. This makes it easier to see which group books or buys at a lower cost. How do you track trial bookings? We follow each lead through to a confirmed booking in your scheduling system. In the example, 90 of 200 leads booked a trial, giving a 45% booking rate. This calculation is illustrative and does not predict paid sales. Tracking requires authorised access and any necessary privacy notices, consent and data processing arrangements before it is enabled. When should we refresh an ad? If people see the same ad more often while bookings slow down, we test a new opening or offer against the current version.",
     ],
     [
       "Meta Ads · From Reels to Bookings",
       "meta.html#results",
-      "In this example, 90 of 200 Instagram leads booked a trial class at the Pilates studio. results Leads +67% 90 bookings Trial cost −56% Spend $2,400",
+      "From Reels to Bookings Meta Ads Leads 200 Bookings 90 Book rate 45% Trial classes Cost / trial $26.67 Leads +67% 90 bookings Trial cost −56% Spend $2,400 In this example, 90 of 200 Instagram leads booked a trial class at the Pilates studio. These illustrative figures are not a forecast or a promise of typical performance. A lead or booking does not necessarily become a paid sale. Costs shown cover media spend before agency fees and other business costs. Actual results depend on budget, audience, offer and follow-up.",
     ],
     [
       "Creative Studio FAQ",
       "creative.html#questions",
-      "questions answers What do you need to start a concept? Send your brand guide, product images and the main reason customers choose you. We turn that into a short list of concepts for approval. Can you adapt one idea for several formats? Yes. We reframe the subject and adjust the type for each placement, keeping important details clear of interface controls in Stories and Reels. How do revisions work? We share a first cut or layout and ask for one consolidated set of notes per round. Your plan lists how many review rounds are included. What files will we receive? We deliver labeled, ready-to-publish images or videos in the agreed sizes. Video packages also include captions and cover images. How do you decide which creative wins? We compare variants with the same audience and offer. Click rate shows what gets attention, while cart additions and purchases tell us what happens next.",
+      "Common Questions What do you need to start a concept? Send your brand guide, product images and the main reason customers choose you. We turn that into a short list of concepts for approval. Supply only materials you have permission to use, including any necessary image, music and model permissions; avoid sharing sensitive personal information in the initial brief. Can you adapt one idea for several formats? Yes. We reframe the subject and adjust the type for each placement, keeping important details clear of interface controls in Stories and Reels. How do revisions work? We share a first cut or layout and ask for one consolidated set of notes per round. Your plan and written proposal confirm the included review rounds. Any additional rounds or changes in scope require agreement on the cost and timing before the extra work begins. What files will we receive? We deliver labeled, ready-to-publish images or videos in the agreed sizes. Video packages also include captions and cover images. Usage rights, source files and any third-party licence restrictions must be specified in the project agreement; delivery does not transfer rights beyond those agreed or override platform advertising policies. How do you decide which creative wins? We compare variants with the same audience and offer. Click rate shows what gets attention, while cart additions and purchases tell us what happens next. Test results are specific to their conditions and do not guarantee future clicks, conversions or profit.",
     ],
     [
       "Creative Studio · Creative That Earns Clicks",
       "creative.html#results",
-      "With equal exposure, the citrus image drew 900 more clicks and 93 more cart additions in this example. results Clicks +75% CPC $0.80 Cart adds +97% 100K views",
+      "Creative That Earns Clicks Creative Studio Views 100K Clicks 2,100 Click rate 2.1% Image test Cart adds 189 Clicks +75% CPC $0.80 Cart adds +97% 100K views With equal exposure, the citrus image drew 900 more clicks and 93 more cart additions in this example. These illustrative figures do not promise typical performance. Clicks and cart additions are not completed sales or profit. Results depend on the audience, offer, placement and test conditions; no specific improvement is guaranteed.",
     ],
     [
       "Home",
@@ -1359,7 +1359,7 @@ if (service) {
     [
       "Inside " + c.name,
       "index.html#about",
-      "Inside We\u2019re a small team of media buyers, designers and analysts. You work directly with the people writing your ads and deciding where the next dollar goes. Meet the Team Find buying intent See which searches bring people to checkout. Test the hook Try a new opening before reshooting the whole ad. Connect the data Match clicks with orders in your store. Reach new buyers Build audiences around real customer signals. about",
+      "Inside We’re a small team of media buyers, designers and analysts. You work directly with the people writing your ads and deciding where the next dollar goes. Our role is to provide independent agency services; advertising accounts remain yours and platform decisions remain with Google and Meta. Meet the Team Find buying intent See which searches bring people to checkout. Test the hook Try a new opening before reshooting the whole ad. Connect the data Match clicks with orders in your store. Reach new buyers Build audiences around real customer signals.",
     ],
     [
       "How We Run Your Ads",
@@ -1375,12 +1375,12 @@ if (service) {
     [
       "Before & After",
       "index.html#comparison",
-      "Before & After Same $6,000 budget. Compare a broad shoe ad with one made for runners looking for trail shoes. Before After comparison",
+      "Before & After Same $6,000 budget. Compare a broad shoe ad with one made for runners looking for trail shoes. This illustrative comparison is not a forecast of client results. Before After",
     ],
     [
       "Result-Oriented Ad Campaigns",
       "index.html#results",
-      "Result-Oriented Ad Campaigns Google Ads Clicks 12K Orders 240 Cost / order $25 Ad performance Revenue $30,240 Orders +140% ROAS 5.04\u00d7 Cost per order \u221258% Spend $6,000 Sample results for the same footwear campaign with a fixed media budget. results",
+      "Result-Oriented Ad Campaigns Google Ads Clicks 12K Orders 240 Cost / order $25 Ad performance Revenue $30,240 Orders +140% ROAS 5.04× Cost per order −58% Spend $6,000 Sample results for the same footwear campaign with a fixed media budget. These illustrative figures are not a forecast or a promise of typical performance. ROAS measures revenue against media spend before agency fees and other costs; it is not profit. Actual results vary with budget, market conditions and the offer.",
     ],
     [
       "Why Google Ads?",
@@ -1405,7 +1405,7 @@ if (service) {
     [
       "Monthly Pricing",
       "index.html#pricing",
-      "Monthly Pricing Starter USD / month Google Ads or Meta Ads Tracking setup Monthly review Choose Starter Growth USD / month Google Ads and Meta Ads Four new ad variants Weekly performance review Choose Growth Studio USD / month Both channels and strategy Eight new ad variants Weekly creative session Choose Studio Media spend is separate and paid directly to the platforms. pricing",
+      "Monthly Pricing Starter USD / month Google Ads or Meta Ads Tracking setup Monthly review Choose Starter Growth USD / month Google Ads and Meta Ads Four new ad variants Weekly performance review Choose Growth Studio USD / month Both channels and strategy Eight new ad variants Weekly creative session Choose Studio Monthly agency fees are in USD. Media spend is separate and paid directly to the platforms. The written proposal must confirm applicable taxes, additional costs, payment, renewal and cancellation terms before you commit. Choosing a plan sends an inquiry and does not start a subscription or payment. See our Terms of Use .",
     ],
     [
       "Advertise & Collaborate",
@@ -1415,32 +1415,32 @@ if (service) {
     [
       "Google Ads \u00b7 Monthly Pricing",
       "google.html#pricing",
-      "Monthly Pricing Search Start USD / month One search campaign Keyword and exclusion list Monthly bid review Choose Search Start Shopping USD / month Product feed checks Shopping and Search ads Weekly margin review Choose Shopping Full Funnel USD / month Search, Shopping and YouTube Conversion value tracking Weekly budget adjustments Choose Full Funnel Media spend is separate and paid directly to the platforms.",
+      "Monthly Pricing Search Start USD / month One search campaign Keyword and exclusion list Monthly bid review Choose Search Start Shopping USD / month Product feed checks Shopping and Search ads Weekly margin review Choose Shopping Full Funnel USD / month Search, Shopping and YouTube Conversion value tracking Weekly budget adjustments Choose Full Funnel Monthly agency fees are in USD. Media spend is separate and paid directly to the platforms. The written proposal must confirm applicable taxes, additional costs, payment, renewal and cancellation terms before you commit. Choosing a plan sends an inquiry and does not start a subscription or payment. See our Terms of Use and Google's guide to working with third parties .",
     ],
     [
       "Google Ads \u00b7 Before & After",
       "google.html#comparison",
-      "Before & After With $3,600 in Google Ads spend, compare a generic coffee equipment ad with one that matches a pour-over search. Before After",
+      "Before & After With $3,600 in Google Ads spend, compare a generic coffee equipment ad with one that matches a pour-over search. This illustrative comparison is not a forecast of client results. Before After",
     ],
     [
       "Meta Ads \u00b7 Monthly Pricing",
       "meta.html#pricing",
-      "Monthly Pricing Social Start USD / month One audience test Two feed ads Monthly review Choose Social Start Reels Growth USD / month Four short video edits Stories and Reels placements Weekly audience tests Choose Reels Growth Social Scale USD / month Eight creative variants Prospecting and retargeting Weekly sales analysis Choose Social Scale Media spend is separate and paid directly to the platforms.",
+      "Monthly Pricing Social Start USD / month One audience test Two feed ads Monthly review Choose Social Start Reels Growth USD / month Four short video edits Stories and Reels placements Weekly audience tests Choose Reels Growth Social Scale USD / month Eight creative variants Prospecting and retargeting Weekly sales analysis Choose Social Scale Monthly agency fees are in USD. Media spend is separate and paid directly to the platforms. The written proposal must confirm applicable taxes, additional costs, payment, renewal and cancellation terms before you commit. Choosing a plan sends an inquiry and does not start a subscription or payment. See our Terms of Use .",
     ],
     [
       "Meta Ads \u00b7 Before & After",
       "meta.html#comparison",
-      "Before & After Compare two Instagram ads on a $2,400 budget. The second pairs a local studio offer with a Saturday trial. Before After",
+      "Before & After Compare two Instagram ads on a $2,400 budget. The second pairs a local studio offer with a Saturday trial. This illustrative comparison is not a forecast of client results. Before After",
     ],
     [
       "Creative Studio \u00b7 Monthly Pricing",
       "creative.html#pricing",
-      "Monthly Pricing Still Set USD / month Four original static ads Feed and Story sizes One revision round Choose Still Set Motion Kit USD / month Three vertical videos Six opening variations Captions and cover images Choose Motion Kit Studio Plus USD / month Six videos and six stills Two revision rounds Monthly creative workshop Choose Studio Plus Media spend is separate and paid directly to the platforms.",
+      "Monthly Pricing Still Set USD / month Four original static ads Feed and Story sizes One revision round Choose Still Set Motion Kit USD / month Three vertical videos Six opening variations Captions and cover images Choose Motion Kit Studio Plus USD / month Six videos and six stills Two revision rounds Monthly creative workshop Choose Studio Plus Monthly creative service fees are in USD for the deliverables listed. Media spend is separate and paid directly to the platforms. The written proposal must confirm applicable taxes, any production or licensing extras, usage rights, payment, renewal and cancellation terms before you commit. Choosing a plan sends an inquiry and does not start a subscription or payment. See our Terms of Use .",
     ],
     [
       "Creative Studio \u00b7 Before & After",
       "creative.html#comparison",
-      "Before & After Compare two skincare ads shown 100,000 times each. The new image brings the texture and scent into view. Before After",
+      "Before & After Compare two skincare ads shown 100,000 times each. The new image brings the texture and scent into view. This illustrative comparison is not a forecast of client results. Before After",
     ],
     [
       "Google Ads",
@@ -1465,37 +1465,37 @@ if (service) {
     [
       "Privacy Policy · Information you share",
       "privacy.html#topic-0",
-      "Information you share The inquiry form sends your name, email, service choice and message to our studio by email. Please leave sensitive information out of your brief.",
+      "Information you share This policy covers visits to the website and inquiries about our advertising, creative and collaboration services. The website operator is the data controller: it decides why and how inquiry information is used. Use the email link below to contact the operator about privacy. Contact details also appear in the footer. We collect the name, email address, service choice and project message you submit, together with your acknowledgement of this policy. Follow-up emails may include further information you choose to provide. The form includes a hidden field to help identify automated submissions. Hosting systems may record technical information such as your IP address, browser details, requested page, access time and errors for delivery and security. A browser preference remembers when you dismiss the storage notice; see the Cookie Policy . The website code includes no analytics tags, advertising pixels or account registration.",
     ],
     [
       "Privacy Policy · How we use it",
       "privacy.html#topic-1",
-      "How we use it We use your details to respond, prepare a proposal and discuss a possible contract. We do not add you to marketing lists or sell your information.",
+      "How we use it We use inquiry details to answer questions, assess your brief, prepare a proposal and discuss or provide agreed services. Technical information and form validation support reliable operation and help prevent misuse. Relevant correspondence may also be needed to meet legal obligations or establish, exercise or defend legal claims. Where the GDPR or UK GDPR applies, steps you request before entering a contract, or performance of that contract, provide a basis for processing your own service inquiry. For correspondence with a business representative, our legitimate interest is communicating about the business request. Security and proportionate record keeping also serve legitimate interests, subject to your rights; mandatory records are processed to comply with applicable legal obligations. The required checkbox acknowledges that you have read this notice. It is not consent to marketing, tracking or every type of processing. Sending an inquiry does not subscribe you to a mailing list. The website does not make automated decisions with legal or similarly significant effects about you, or use your inquiry to build advertising audiences.",
     ],
     [
       "Privacy Policy · Storage and access",
       "privacy.html#topic-2",
-      "Storage and access Our hosting and email providers process the request for delivery and security. Server logs may include IP address, time and requested page. We keep correspondence while the inquiry is active and as needed for records or legal obligations.",
+      "Storage and access Hosting and email providers handle information needed to deliver this website and your request. The form sends inquiries by email using the delivery service configured on the server: server mail, an SMTP provider or Resend. If Resend is used, it receives the message and delivery details; its handling of data is described in the Resend Privacy Policy . The form itself does not create an inquiry database on this website. Access is limited to people and service providers who need the information to handle the inquiry, operate the service or meet a legal requirement. Information may be disclosed where legally required or necessary to protect legal rights. We do not sell inquiry data or send it to Google or Meta for advertising through this form. Correspondence is kept for as long as needed to handle the inquiry and any resulting business relationship. Further retention depends on the record's purpose, applicable accounting or other legal duties, and the need to resolve disputes. Technical logs and provider copies depend on the hosting and delivery arrangements. Contact us for the retention criteria relevant to your information; there is no single fixed period for all records. Providers may process information in countries other than your own. Where data protection law restricts such transfers, an applicable adequacy decision or another lawful safeguard, such as approved standard contractual clauses, is required. You can ask about processing locations and the safeguards applicable to your information, including how to obtain a copy of them. The form validates submissions and checks for automated input. Security also depends on the hosting and email systems; no internet transmission or storage method is completely secure. Do not send account passwords, payment details or sensitive personal information in a brief.",
     ],
     [
       "Privacy Policy · Your choices",
       "privacy.html#topic-3",
-      "Your choices Contact us to request access, correction or deletion, or to object to processing. You can also contact your local data protection authority.",
+      "Your choices Depending on the law that applies, you may request access to your information, correction, deletion, restriction of processing or a portable copy. You may object to processing based on legitimate interests. These rights have legal conditions and exceptions, including where records are needed to meet a legal obligation or handle a legal claim. If a separate activity relies on consent, you may withdraw that consent at any time without affecting earlier lawful processing. The inquiry checkbox is an acknowledgement, so withdrawing optional consent does not automatically erase correspondence processed on another lawful basis. Browser storage can be cleared as explained in the Cookie Policy . You may complain to the data protection authority responsible for your place of residence, work or an alleged infringement, where applicable. You do not have to contact us first to exercise that right.",
     ],
     [
       "Privacy Policy · Before you send a brief",
       "privacy.html#topic-4",
-      "Before you send a brief We only need a contact name, email and a short project outline. Keep account credentials, payment information and private customer lists out of the message.",
+      "Before you send a brief The form requires a contact name, a valid email address, a service choice, a project outline and acknowledgement of this policy. Without those fields the form cannot submit your request. Providing information is voluntary and an inquiry does not commit you to purchasing services. Please share only information needed to discuss the project, without credentials, private customer lists, identity documents or financial account information. These services are directed to businesses and people authorised to discuss business projects, rather than to children. Please do not submit children's personal information. If you believe a child has supplied information, contact us so that we can assess the request and remove information where appropriate under applicable law.",
     ],
     [
       "Privacy Policy · Project materials",
       "privacy.html#topic-5",
-      "Project materials For a first inquiry, describe your goals without sharing customer lists or private analytics. If we need account access later, we will discuss the scope and the permissions required before you invite us.",
+      "Project materials Describe your goals without attaching customer data or private analytics to a first inquiry. If a project requires advertising-account access, conversion measurement or audience data, the required permissions, responsibilities and any necessary data processing agreement must be addressed before access or transfer. Use platform invitations rather than sharing passwords. Processing for a client's campaign is distinct from handling this website's inquiries. The parties' controller or processor roles, approved providers, security requirements and retention arrangements depend on the agreed project. This notice is not permission to upload another person's data to an advertising platform.",
     ],
     [
       "Privacy Policy · Requesting a copy",
       "privacy.html#topic-6",
-      "Requesting a copy Write from the address you used for your inquiry and include the approximate date. This helps us locate the relevant correspondence without requesting unnecessary personal information.",
+      "Requesting a copy Email the contact below, preferably from the address used for your inquiry, and describe the information or right concerned. An approximate inquiry date can help locate the correspondence. We may ask for proportionate information to verify your identity before disclosing or changing personal data, and will respond within applicable legal deadlines. This policy may be updated when the website, processing arrangements or legal requirements change. The revised notice will appear on this page. Where required, material changes will also be communicated directly or accompanied by a separate request for consent.",
     ],
     [
       "Terms of Use",
@@ -1505,37 +1505,37 @@ if (service) {
     [
       "Terms of Use · Using this site",
       "terms.html#topic-0",
-      "Using this site You may browse our services and send genuine business requests. Do not disrupt the site, submit unlawful material or impersonate another person.",
+      "Using this site This website presents the advertising, campaign management and creative services offered under the brand. These terms explain use of the website and the basis on which you can request a proposal. Contact the studio using the email below; contact details also appear in the footer. You may browse services and send genuine business requests. Do not disrupt the site, attempt unauthorised access, submit unlawful material or impersonate another person. If you act for a business, you must have authority to share its information and request the relevant services. Personal information is handled as described in the Privacy Policy .",
     ],
     [
       "Terms of Use · Proposals and fees",
       "terms.html#topic-1",
-      "Proposals and fees Prices are in US dollars. Advertising budgets, taxes and third-party costs are separate unless included in a written proposal. An inquiry creates no obligation to purchase.",
+      "Proposals and fees Displayed prices are in US dollars per month for the work listed on each plan card. Agency fees and advertising spend are separate: media budgets are paid directly to the platforms. Applicable taxes and any additional production, licensing or other third-party costs must be identified in the written proposal before you commit. The proposal must confirm deliverables, the total price and applicable taxes, payment schedule, any minimum term or renewal arrangement, and charges for additional work. Selecting a plan or sending the form requests a discussion; it does not place an order, create a subscription or authorise a payment. This website has no checkout and does not collect payment card details.",
     ],
     [
       "Terms of Use · Campaigns",
       "terms.html#topic-2",
-      "Campaigns Scope, delivery dates, creative rights, payment and cancellation are agreed in writing before work begins. Examples are illustrative and cannot predict future sales.",
+      "Campaigns Services may include Google Ads or Meta Ads management, campaign planning, tracking setup, reporting, and production of advertising images and videos, depending on the selected scope. Deliverables, dates, review rounds, approvals and each party's responsibilities must be agreed in writing before work begins. A separate service agreement governs the commissioned work; these website terms do not replace it or override mandatory legal rights. Cancellation, any notice period, treatment of completed work, unused agency fees and eligibility for a refund must be set out in that agreement before you commit. No universal refund amount, deadline or cancellation fee is promised on this website. Platform charges and refunds are governed by the relevant platform's terms. Contact us to discuss changes or a cancellation; applicable statutory rights remain available.",
     ],
     [
       "Terms of Use · Creative assets",
       "terms.html#topic-3",
-      "Creative assets The site and its materials belong to their respective owners. Third-party trademarks identify platforms we work with. Contact us for permission before reusing materials.",
+      "Creative assets The website, images, text and other materials are protected by the rights of their respective owners. Browsing does not transfer ownership or grant a licence to republish the materials. Contact us about reuse. Rights or licences in commissioned creative, source files, music, footage and other third-party assets must be specified in the project agreement. You are responsible for having permission to supply brand assets, testimonials, personal data and other project materials, and for the accuracy and legality of claims about your products. Any restrictions in third-party licences continue to apply to the delivered work.",
     ],
     [
       "Terms of Use · Platform access",
       "terms.html#topic-4",
-      "Platform access Use the access controls in your ad account to invite campaign managers. You keep ownership of your accounts and can review or remove access when a project ends.",
+      "Platform access You keep ownership of your advertising accounts. Use platform access controls to invite campaign managers, grant only the permissions needed and remove access when appropriate. Do not share passwords through the contact form. You remain responsible for your business information, billing arrangements, lawful data collection and approvals for your campaigns. Google, Meta and other external services have their own terms, privacy notices and policies. Their reviews, auctions, account restrictions and service availability are outside the studio's control. Campaign management does not guarantee ad approval or prevent an account suspension. Links to external services are provided for context and do not imply endorsement.",
     ],
     [
       "Terms of Use · Approving a launch",
       "terms.html#topic-5",
-      "Approving a launch A project brief should identify the channels, budget limit, audience, destination pages and person responsible for approval. Changes to agreed deliverables or timing may require a revised proposal.",
+      "Approving a launch Before launch, the written brief should identify channels, authorised budget limits, audiences, destination pages, measurement requirements and the person responsible for approval. Any required privacy notices, consent mechanisms and data processing arrangements must be in place before tracking or audience uploads are enabled on a client's property. Changes to scope, costs or timing require agreement. Campaign reporting should distinguish platform spend from agency fees and identify the reporting period, relevant channel and measurement basis. You retain access to your accounts and may request your Google Ads customer ID and clarification of charges. Google's Working with third parties guide explains considerations for advertisers using an agency.",
     ],
     [
-      "Terms of Use · Campaign reports",
+      "Terms of Use · Results and legal terms",
       "terms.html#topic-6",
-      "Campaign reports Platform dashboards may use different reporting windows and attribution models. Compare order values, refunds and time zones before using a report to evaluate the return on a campaign.",
+      "Results and legal terms Campaign illustrations and before-and-after examples explain an approach; they are not a forecast or a promise of typical results. No specific number of leads, sales, bookings, revenue, return on ad spend or profit is guaranteed. Results depend on budget, competition, market demand, the offer, creative, landing pages, measurement quality and platform changes. Individual experiences described in reviews do not predict your outcome. ROAS is attributed revenue divided by advertising spend, not net profit. Agency fees, taxes, product costs, returns and other business expenses affect profitability. Platforms can use different attribution models, time zones and reporting windows; reported conversions may differ from confirmed sales in your own records. The studio is independent of Google and Meta and is not affiliated with or endorsed by those platforms. Their names, logos and product marks belong to their respective owners. References to them identify services and do not claim a certification, partnership or official status. Website information may change and access may be interrupted. To the extent permitted by applicable law, the studio is not responsible for losses caused solely by reliance on general website examples or by events outside its reasonable control. Liability for commissioned work must be addressed in the service agreement. Nothing here excludes liability for fraud, wilful misconduct or any liability or rights that cannot lawfully be excluded or limited. Applicable law and any competent court are determined by mandatory legal rules and, where legally effective, the written service agreement. These website terms do not select a country or remove protections that apply to you by law. Contact us first if you would like to discuss a concern; this does not restrict your right to pursue available remedies. Revised website terms will be published on this page. Changes do not retrospectively alter an agreed project; changes to a service agreement follow that agreement and applicable law.",
     ],
     [
       "Cookie Policy",
@@ -1545,32 +1545,32 @@ if (service) {
     [
       "Cookie Policy · Local preferences",
       "cookies.html#topic-0",
-      "Local preferences This website saves one acknowledgement called studio-policy-v1 in your browser’s local storage after you select OK. It stays there until you clear it. If storage is unavailable, the notice may return.",
+      "Local preferences Cookies are small files that a website can store in your browser and that may be sent back with later requests. Local storage also saves information in your browser, but its values are not automatically sent with each request. This policy covers both kinds of browser storage for the website. The website code does not set cookies. It writes one first-party local storage entry, studio-policy-v1 , with the value 1 only after you select OK on the notice. This preference remembers that the notice has been dismissed. It contains no name, email, advertising identifier or inquiry text and is not sent by the form. The entry has no automatic expiry in the website code. It stays until you reset the preference, clear site data or your browser removes it. No session cookies or other essential cookies are set by the website code. You can browse and submit an inquiry without saving this preference.",
     ],
     [
       "Cookie Policy · Advertising and analytics",
       "cookies.html#topic-1",
-      "Advertising and analytics This version includes no tracking pixels, analytics cookies or embedded social feeds. Fonts, icons and campaign imagery load from this website.",
+      "Advertising and analytics The website code includes no analytics cookies, analytics tags, advertising cookies, remarketing pixels or embedded social feeds. It does not use Google Analytics, Google Ads conversion tags, Google Tag Manager or the Meta Pixel on these pages. Descriptions of tracking services for clients do not mean those services run on this website. OK acknowledges the storage notice; it is not consent to analytics, advertising or personalised ads. If optional tracking is introduced, the notice and this policy must describe the actual providers, purposes and durations, with a choice and withdrawal mechanism before storage or processing that requires consent takes place. Dismissing this notice does not provide that future consent.",
     ],
     [
       "Cookie Policy · Reset the notice",
       "cookies.html#topic-2",
-      "Reset the notice Clear this site’s data in your browser or use the button below.",
+      "Reset the notice Select Reset preference below to remove studio-policy-v1 and show the notice again. You can leave the notice open without selecting OK. Resetting removes the acknowledgement; it does not change a tracking permission because this notice does not collect one.",
     ],
     [
       "Cookie Policy · Using another device",
       "cookies.html#topic-3",
-      "Using another device Your choice stays in this browser profile. A different browser or private session may show the notice again. Clearing this preference does not delete messages already sent to us.",
+      "Using another device The acknowledgement belongs to this site's origin and your current browser profile. It is not synchronised by the website across devices or browsers. A private session, different browser, cleared site data or blocked storage may cause the notice to reappear. Clearing the preference does not delete an inquiry or email already sent to the studio.",
     ],
     [
       "Cookie Policy · Site resources",
       "cookies.html#topic-4",
-      "Site resources The illustrations, fonts and scripts are delivered with the page. Displaying a Google or Meta illustration does not sign you in to either advertising platform.",
+      "Site resources Fonts, illustrations, images and browser scripts are served from this website. Google and Meta logos displayed as local images do not themselves connect your browser to those platforms or sign you in. The website code does not load third-party cookie-setting resources. Following an external link takes you to a service with its own privacy and cookie practices. Hosting or security services configured by the operator may also affect technical request handling; those deployment settings are separate from this browser preference. See the Privacy Policy for information about hosting and inquiry delivery.",
     ],
     [
       "Cookie Policy · Browser controls",
       "cookies.html#topic-5",
-      "Browser controls To remove the acknowledgement, select Reset preference below. Your browser may also offer a site data panel where you can clear stored data for this domain. Blocking storage does not prevent browsing the campaign gallery.",
+      "Browser controls Your browser's site-data or privacy settings allow you to inspect, block or delete local storage and cookies for this domain. Settings and effects vary by browser. If local storage is unavailable, the notice can still be dismissed for the current page, but may return on another page or visit. Blocking it does not prevent browsing the campaign gallery. Where a separate service relies on optional consent, withdraw it through that service's controls; deleting this site's acknowledgement does not change choices made elsewhere. Questions about this policy can be sent to the contact below. Changes to storage practices will be reflected on this page.",
     ],
   ];
 

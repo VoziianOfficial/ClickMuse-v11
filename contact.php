@@ -249,7 +249,7 @@ try {
     }
     $subject = trim($settings['form']['subject']);
     $body = "Website: {$settings['name']}\nFrom: {$input['name']} <{$input['email']}>\nTopic: {$input['topic']}\n\n" .
-        str_replace(["\r\n", "\r"], "\n", $input['message']) . "\n\nPrivacy consent: yes\n";
+        str_replace(["\r\n", "\r"], "\n", $input['message']) . "\n\nPrivacy Policy acknowledged: yes\n";
     $headers = [
         'Date: ' . date(DATE_RFC2822),
         'From: ' . encodedHeader(trim($settings['name'])) . ' <' . $from . '>',

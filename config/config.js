@@ -16,7 +16,7 @@ window.agency = {
   "email": "hello@clickmuse-studio.example",
   "address": "Remote studio · Worldwide",
   "footer": "Independent performance marketing studio.",
-  "disclaimer": "We are an independent agency. Google, Meta and their products are trademarks of their respective owners. We are not affiliated with or endorsed by these platforms. Campaign examples, figures and testimonials are illustrative. Results vary and are never guaranteed.",
+  "disclaimer": "We are an independent agency, not affiliated with or endorsed by Google or Meta. Their trademarks belong to their respective owners. Campaign examples are illustrative, not forecasts. Results depend on budget, market and other factors. No specific result, profit or ad approval is guaranteed.",
   "links": {
     "About": "index.html#about",
     "Services": "index.html#services",
