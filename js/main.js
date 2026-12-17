@@ -91,7 +91,6 @@ function menu(open) {
       drawer.showModal();
       drawer.scrollTop = 0;
       restoreMenuScroll();
-      // Commit the initial frame before starting the opening transition.
       void drawer.offsetWidth;
     }
     drawer.classList.add("is-visible");
@@ -1674,7 +1673,6 @@ const accordions = all(".faq details").map((details) => {
     animation: null,
     fade: null,
   };
-  // Close grouped siblings ourselves so their content can finish animating.
   details.removeAttribute("name");
   details.addEventListener("toggle", () => {
     if (!accordion.animation) accordion.expanded = details.open;
